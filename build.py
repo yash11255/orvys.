@@ -76,9 +76,21 @@ def _ver(name):
 # Long-cached CSS/JS get a content hash so every change reaches visitors immediately.
 VERSIONED = {n: _ver(n) for n in ("site.css", "site.js", "early.js", "config.js")}
 
+# The hash goes in the file name, not a query string: Cloudflare in front of the
+# site can cache assets ignoring "?v=", which served stale CSS after a deploy.
+import shutil
+_VDIR = ROOT / "assets" / "v"
+if _VDIR.exists():
+    shutil.rmtree(_VDIR)
+_VDIR.mkdir(parents=True)
+for _n, _h in VERSIONED.items():
+    _stem, _ext = _n.rsplit(".", 1)
+    shutil.copyfile(ROOT / "assets" / _n, _VDIR / f"{_stem}.{_h}.{_ext}")
+
 def version_assets(text):
     for n, h in VERSIONED.items():
-        text = text.replace(f'/assets/{n}"', f'/assets/{n}?v={h}"')
+        stem, ext = n.rsplit(".", 1)
+        text = text.replace(f'/assets/{n}"', f'/assets/v/{stem}.{h}.{ext}"')
     return text
 
 
