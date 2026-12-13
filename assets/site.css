@@ -953,3 +953,18 @@ h1 em,h2 em,.hero h1 em{font-style:normal;color:var(--gold2)}
 @media(max-width:560px){.collage,.collage.home{grid-auto-rows:190px;gap:12px}.c-quote p{font-size:16px}.c-note p{font-size:14.5px}.c-quote,.c-note{padding:16px}}
 .c-main figcaption .c-tag{display:table;margin-bottom:8px}
 @media(max-width:560px){.collage,.collage.home{grid-auto-rows:auto}.collage .c-main{aspect-ratio:4/3.4}.collage figure.c-tile:not(.c-main){aspect-ratio:1/1.1}.c-quote,.c-note{min-height:200px}}
+/* ---- uniform responsive: letters + cards ---- */
+@media(max-width:1000px){
+ .letters{grid-template-columns:repeat(6,1fr);overflow:visible;scroll-snap-type:none}
+ .letters .letter{grid-column:span 2;aspect-ratio:4/5}
+ .letters .letter:nth-child(4){grid-column:2/span 2}
+}
+@media(min-width:601px) and (max-width:1000px){.cards{grid-template-columns:1fr 1fr!important;gap:28px}}
+@media(max-width:600px){
+ .letters{grid-template-columns:1fr 1fr;gap:10px}
+ .letters .letter,.letters .letter:nth-child(4){grid-column:auto;aspect-ratio:1/1.05}
+ .letters .letter:last-child{grid-column:1/-1;aspect-ratio:2/1}
+ .letter .L{font-size:56px;top:14%}.letter .w{left:14px;right:14px;bottom:14px}.letter .w b{font-size:18px}.letter .w span{font-size:12.5px}
+}
+@media(max-width:600px){.letter .L{top:7%;font-size:50px}.letter .w b{font-size:17px}}
+@media(max-width:600px){.letters .letter,.letters .letter:nth-child(4){aspect-ratio:3/4.2}.letters .letter:last-child{aspect-ratio:16/9}}
