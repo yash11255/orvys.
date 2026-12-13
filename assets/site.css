@@ -896,3 +896,23 @@ h1 em,h2 em,.hero h1 em{font-style:normal;color:var(--gold2)}
 
 /* register page: keep the benefits column in view while the long form scrolls */
 @media(min-width:1001px){.reg-aside{position:sticky;top:110px}}
+
+/* ---- states & team ---- */
+.state-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:40px}
+.state{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 20px 18px;display:flex;flex-direction:column;gap:4px}
+.state .k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.state b{font-family:var(--serif);font-size:24px;color:var(--navy);font-weight:700}
+.state span:not(.k){font-size:14px;color:var(--mute)}
+.state.hl{border-color:var(--gold);background:var(--goldt)}
+.state.more{background:var(--navy);border-color:var(--navy)}.state.more b{color:#fff}.state.more span:not(.k){color:#c7cfd9}
+.state .link{margin-top:8px;align-self:flex-start;font-size:14px}
+.state-strip{display:flex;flex-wrap:wrap;gap:10px}
+.state-strip span{border:1px solid var(--line);background:#fff;border-radius:99px;padding:9px 16px;font-weight:600;color:var(--navy);font-size:15px}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,300px));gap:28px;margin-top:40px}
+.person{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.person img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:top}
+.person figcaption{padding:16px 18px}
+.person b{display:block;font-family:var(--serif);font-size:19px;color:var(--navy);font-weight:700}
+.person span{font-size:14px;color:var(--mute)}
+
+.site-head nav a,.site-head .cta{white-space:nowrap}
