@@ -921,3 +921,35 @@ h1 em,h2 em,.hero h1 em{font-style:normal;color:var(--gold2)}
 .glimpse{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .glimpse img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 30%}
 .glimpse figcaption{padding:12px 16px;font-size:14px;color:var(--mute)}
+
+/* ---- photo collage ---- */
+.collage{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:240px;gap:16px;margin-top:44px;
+  grid-template-areas:"main main p1 p2" "main main quote note"}
+.collage.home{grid-template-areas:"main main a quote" "main main b c"}
+.c-tile{position:relative;margin:0;border-radius:16px;overflow:hidden;background:var(--navy2);min-width:0}
+.c-tile img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.c-tile:hover img{transform:scale(1.04)}
+.c-main{grid-area:main}
+.collage:not(.home) .c-person:nth-of-type(2){grid-area:p1}
+.collage:not(.home) .c-person:nth-of-type(3){grid-area:p2}
+.collage.home .c-tile:nth-child(2){grid-area:a}.collage.home .c-tile:nth-child(4){grid-area:b}.collage.home .c-tile:nth-child(5){grid-area:c}
+.c-quote{grid-area:quote}.c-note{grid-area:note}
+.c-person img{object-position:center 22%}
+.c-main img{object-position:center 35%}
+.c-tile figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 14px;background:linear-gradient(180deg,transparent,rgba(14,26,41,.88));color:#e6eaf0;font-size:14px}
+.c-tile figcaption b{display:block;font-family:var(--serif);font-size:18px;color:#fff;font-weight:700}
+.c-tag{display:inline-block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--navy);background:var(--gold2);border-radius:99px;padding:3px 10px;margin-bottom:8px}
+.c-main figcaption{font-size:16px;padding:60px 24px 20px}
+.c-quote{background:linear-gradient(150deg,var(--navy3),var(--navy));color:#fff;padding:22px 22px 18px;display:flex;flex-direction:column}
+.c-mark{font-family:var(--serif);font-size:64px;line-height:.7;color:var(--gold2);font-weight:800}
+.c-quote p{font-family:var(--serif);font-size:19px;font-weight:600;line-height:1.35;margin:10px 0 0;letter-spacing:-.01em}
+.c-by{margin-top:auto;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2);font-weight:600}
+.c-note{background:var(--goldt);border:1px solid #e6d9bf;padding:22px;display:flex;flex-direction:column;gap:10px}
+.c-tag.dark{background:var(--navy);color:#fff;align-self:flex-start}
+.c-note p{margin:0;color:var(--navy);font-size:16px;font-weight:500;line-height:1.45}
+.c-note .link{margin-top:auto;align-self:flex-start}
+@media(max-width:1000px){.collage,.collage.home{grid-template-columns:1fr 1fr;grid-auto-rows:220px;grid-template-areas:"main main" "main main" "p1 p2" "quote note"}
+ .collage.home{grid-template-areas:"main main" "main main" "a quote" "b c"}}
+@media(max-width:560px){.collage,.collage.home{grid-auto-rows:190px;gap:12px}.c-quote p{font-size:16px}.c-note p{font-size:14.5px}.c-quote,.c-note{padding:16px}}
+.c-main figcaption .c-tag{display:table;margin-bottom:8px}
+@media(max-width:560px){.collage,.collage.home{grid-auto-rows:auto}.collage .c-main{aspect-ratio:4/3.4}.collage figure.c-tile:not(.c-main){aspect-ratio:1/1.1}.c-quote,.c-note{min-height:200px}}
