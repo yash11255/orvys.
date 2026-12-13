@@ -968,3 +968,20 @@ h1 em,h2 em,.hero h1 em{font-style:normal;color:var(--gold2)}
 }
 @media(max-width:600px){.letter .L{top:7%;font-size:50px}.letter .w b{font-size:17px}}
 @media(max-width:600px){.letters .letter,.letters .letter:nth-child(4){aspect-ratio:3/4.2}.letters .letter:last-child{aspect-ratio:16/9}}
+/* ---- state research ---- */
+.state-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;margin-top:36px}
+.state-card{display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;color:inherit;transition:transform .3s,box-shadow .3s}
+.state-card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(14,26,41,.08)}
+.state-card .k{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.state-card h3{margin:0;font-size:24px}
+.state-card .sc-n b{display:block;font-family:var(--serif);font-size:26px;color:var(--navy);font-weight:700}
+.state-card .sc-n span,.state-card .sc-row{font-size:13.5px;color:var(--mute)}
+.state-card .sc-row{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:10px;flex-wrap:wrap}
+.state-card .link{margin-top:auto;align-self:flex-start}
+.state-card.hl{background:var(--goldt);border-color:#e6d9bf}
+.note-box{background:var(--goldt);border-left:3px solid var(--gold);padding:18px 22px;border-radius:8px;color:var(--navy);font-size:15px;line-height:1.6}
+.findings{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:14px}
+.findings li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px 16px 46px;position:relative;color:var(--navy);line-height:1.5}
+.findings li:before{content:"";position:absolute;left:18px;top:21px;width:12px;height:12px;border-radius:50%;background:var(--gold)}
+.state-hero{min-height:auto}
+@media(max-width:640px){.chart-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}.chart-wrap svg{min-width:600px}}

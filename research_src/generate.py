@@ -265,6 +265,7 @@ SPOTLIGHT_HTML = """
 
 def build_hub():
     research_pages = [
+        ("/research/states/index.html", "blog/village-1.jpg", "00 · India, state by state", "State Research: 13 States", "Five years of official data for Maharashtra, Gujarat, Karnataka, Uttar Pradesh, Odisha, Jharkhand, Bihar and more."),
         ("/research/diagnostic.html", "blog/paddy-1.jpg", "01 · Data & Diagnostic", "Bihar CSR Diagnostic", "State-level trends, PSU vs private split, per-capita spend, and full 38-district data table."),
         ("/research/policy.html", "golghar.jpg", "02 · Policy Brief", "Policy &amp; Governance", "Analysis of Bihar's 2025 State CSR Policy, real-time portal, and convergence roundtables."),
         ("/research/skilling.html", "blog/skill-2.jpg", "03 · Workforce & Skilling", "Skilling &amp; Education", "Verified workforce development programmes (IBM, Pratham, Piramal) and aspirational district gaps."),
@@ -399,6 +400,9 @@ def build_hub():
 # ── 2 · Diagnostic page ──────────────────────────────────────────────────────
 
 def build_diagnostic():
+    import states as ST
+    ST_PER = ST.comparison_block(highlight="Bihar")[1]
+    ST_TABLE = ST.multi_state_table()
     trend = C.vbar(["FY21", "FY22", "FY23", "FY24"], STATE_TOTAL, lambda x: f"₹{x:.0f} Cr",
                    title="Bihar total CSR by year (₹ Cr)")
     stacked = C.stacked(["FY21","FY22","FY23","FY24"], PSU, NON_PSU,
@@ -457,6 +461,11 @@ def build_diagnostic():
 <p style="color:var(--mute);margin:12px 0 24px">Private companies now contribute 65% of Bihar's CSR (₹169.40 Cr in FY24). PSU contributions peaked in FY23 at ₹110.29 Cr and stood at ₹91.13 Cr in FY24.</p></div>
 <div class="chart-wrap rv">{stacked}</div>
 
+<div class="narrow rv" style="margin-top:80px"><span class="chip">Bihar vs other states</span><h2 style="margin-top:16px">How Bihar compares with India's major states</h2>
+<p style="color:var(--mute);margin:12px 0 24px">Five years of official data for Maharashtra, Gujarat, Karnataka, Uttar Pradesh, Odisha, Jharkhand, Bihar and other major states. Bihar's FY 2024-25 figure of ₹456.12 Cr is about 1.1% of India's total, for about 8.6% of its people. <a class="link" href="/research/states/index.html">Open the full state research</a></p></div>
+<div class="chart-wrap rv">{ST_PER}</div>
+<div style="margin-top:30px">{ST_TABLE}</div>
+
 <div class="narrow rv" style="margin-top:80px"><span class="chip">District Concentration</span><h2 style="margin-top:16px">Top 20 districts by CSR (FY 2023-24)</h2>
 <p style="color:var(--mute);margin:12px 0 24px">Muzaffarpur and Patna alone accounted for 35% of Bihar's total CSR in FY24. <span style="color:{GOLD};font-weight:600">Gold bars</span> denote NITI Aayog Aspirational Districts. Dashed line indicates state average (₹6.86 Cr).</p></div>
 <div class="chart-wrap rv">{dist_bar}</div>
@@ -486,8 +495,8 @@ def build_diagnostic():
 {orvys_cta("Turn data into targeted outcomes.", "Orvys uses this primary dataset to build compliant, high-impact CSR portfolios in under-served districts.")}
 """
     return wrap_page(content,
-        title="Bihar CSR Diagnostic: 4-Year District Data | Orvys",
-        desc="Four years of Bihar district-level CSR data: trends, PSU vs private split, per-capita spend, and full district table.",
+        title="Bihar CSR Diagnostic: District Data and State Comparison | Orvys",
+        desc="Bihar district-level CSR data with a five-year comparison against Maharashtra, Gujarat, Karnataka, Uttar Pradesh, Odisha, Jharkhand and other states.",
         path="research/diagnostic.html", head="")
 
 
@@ -1288,6 +1297,8 @@ def generate_all(root_path=None):
     }
     for d in DISTRICT_ROWS:
         pages[f"research/districts/{d['slug']}.html"] = build_district(d)
+    import states as ST
+    pages.update(ST.build_all(wrap_page, orvys_cta))
 
     written = []
     for rel, content in pages.items():
