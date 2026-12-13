@@ -265,14 +265,14 @@ SPOTLIGHT_HTML = """
 
 def build_hub():
     research_pages = [
-        ("/research/states/index.html", "blog/village-1.jpg", "00 · India, state by state", "State Research: 13 States", "Five years of official data for Maharashtra, Gujarat, Karnataka, Uttar Pradesh, Odisha, Jharkhand, Bihar and more."),
-        ("/research/diagnostic.html", "blog/paddy-1.jpg", "01 · Data & Diagnostic", "Bihar CSR Diagnostic", "State-level trends, PSU vs private split, per-capita spend, and full 38-district data table."),
-        ("/research/policy.html", "golghar.jpg", "02 · Policy Brief", "Policy &amp; Governance", "Analysis of Bihar's 2025 State CSR Policy, real-time portal, and convergence roundtables."),
+        ("/research/states/index.html", "blog/village-1.jpg", "00 · India, state by state", "State Research: 13 States", "Five years of official data for Maharashtra, Gujarat, Karnataka, Uttar Pradesh, Odisha, Jharkhand and more."),
+        ("/research/diagnostic.html", "blog/paddy-1.jpg", "01 · Data & Diagnostic", "District Diagnostic", "District-level trends, PSU vs private split, per-capita spend and a full district data table from our first state deep-dive."),
+        ("/research/policy.html", "golghar.jpg", "02 · Policy Brief", "Policy &amp; Governance", "How state CSR policies, real-time portals and convergence roundtables are reshaping investment."),
         ("/research/skilling.html", "blog/skill-2.jpg", "03 · Workforce & Skilling", "Skilling &amp; Education", "Verified workforce development programmes (IBM, Pratham, Piramal) and aspirational district gaps."),
-        ("/research/ecosystem.html", "blog/shg-1.jpg", "04 · Field Ecosystem", "CSR Ecosystem Directory", "Verified NGOs, corporate foundations, PSUs, and platforms active across Bihar."),
-        ("/research/tracker.html", "blog/bridge-1.jpg", "05 · Active Projects", "Initiatives Tracker", "Interactive directory of all active CSR projects in Bihar, filterable by sector and geography."),
-        ("/research/register.html", "blog/classroom-1.jpg", "06 · Implementer Registry", "Register an Initiative", "Submit your NGO or district-level programme to join the verified Bihar CSR directory."),
-        ("/research/sports.html", "sports/moin-ul-haq.jpg", "07 · Sports &amp; Youth", "Sports &amp; Youth", "Bihar's sports infrastructure push, CSR rules for sport, and what ministers have said."),
+        ("/research/ecosystem.html", "blog/shg-1.jpg", "04 · Field Ecosystem", "CSR Ecosystem Directory", "Verified NGOs, corporate foundations, PSUs and platforms active on the ground."),
+        ("/research/tracker.html", "blog/bridge-1.jpg", "05 · Active Projects", "Initiatives Tracker", "Interactive directory of active projects, filterable by sector and geography."),
+        ("/research/register.html", "blog/classroom-1.jpg", "06 · Implementer Registry", "Register an Initiative", "Submit your NGO or district-level programme to join our verified directory."),
+        ("/research/sports.html", "sports/moin-ul-haq.jpg", "07 · Sports &amp; Youth", "Sports &amp; Youth", "State sports infrastructure, the rules for funding sport, and what ministers have said."),
     ]
 
     cards_html = ""
@@ -309,91 +309,63 @@ def build_hub():
   </div>
 </a>"""
 
+    import states as ST
+    STATE_CARDS = '<div class="state-cards">' + "".join(
+        f'<a class="state-card rv" href="/research/states/{slug}.html"><span class="k">{p["tag"]}</span><h3>{p["name"]}</h3>'
+        f'<div class="sc-n"><b>₹{ST.SPEND[p["name"]][4]:,.2f} Cr</b><span>FY 2024-25</span></div>'
+        f'<div class="sc-row"><span>₹{ST.pc(p["name"]):,.0f} per person</span><span>{ST.growth(p["name"]):.1f}× in 5 years</span></div>'
+        f'<span class="link" style="font-size:14px">Read the profile</span></a>' for slug, p in ST.PROFILES.items()) + '</div>'
+
     content = f"""
 <section class="hero page-hero">
   <div class="bg" style="background-image:url('/assets/img/nalanda.jpg')"></div>
   <div class="wrap">
     <span class="eyebrow" style="color:var(--gold2)">Orvys Research Hub</span>
-    <h1 style="margin-top:22px">The Bihar CSR <em>Research Hub</em></h1>
-    <p>Primary data, verified NGOs, 38 district profiles and policy tracking — everything corporate and government leaders need to invest where impact is highest.</p>
+    <h1 style="margin-top:22px">Orvys <em>Research Hub</em></h1>
+    <p>State-by-state data for India's major states, district-level analysis, verified partners and policy tracking: what government and corporate leaders need to invest where impact is highest.</p>
     <div class="ctas">
-      <a href="/research/diagnostic.html" class="btn btn-gold">View CSR Diagnostic</a>
-      <a href="/insights.html#download" class="btn btn-ghost">Download 2026 Outlook Report</a>
-      {download_pdf_btn("/research/pdf/bihar-csr-research-hub.pdf", "bihar-csr-research-hub-orvys.pdf", "Download Hub Summary (PDF)")}
+      <a href="/research/states/index.html" class="btn btn-gold">Explore State Research</a>
+      <a href="/insights.html#download" class="btn btn-ghost">Download the State Outlook Report</a>
     </div>
   </div>
-  <span class="credit">Nalanda Mahavihara</span>
 </section>
 
 <section class="dark sec-sm">
   <div class="wrap">
     <div class="stats rv">
-      <div><b>₹770.80 Cr</b><span>Total CSR spent in Bihar, FY21 to FY24</span></div>
-      <div><b>38</b><span>districts tracked with 4-year trends</span></div>
-      <div><b>13</b><span>NITI Aayog aspirational districts</span></div>
-      <div><b>4</b><span>core research pillars &amp; live tracker</span></div>
+      <div><b>₹40,794 Cr</b><span>social investment mapped, FY 2024-25</span></div>
+      <div><b>13</b><span>major states compared</span></div>
+      <div><b>5 years</b><span>of official state-wise data</span></div>
+      <div><b>6</b><span>state profiles, with more to come</span></div>
     </div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <div class="narrow rv"><span class="chip">Research Pillars</span><h2 style="margin-top:22px">Four pillars of Bihar CSR research</h2>
+    <div class="narrow rv"><span class="chip">Research Pillars</span><h2 style="margin-top:22px">Our research</h2>
     <p style="color:var(--mute);margin-top:14px">Independent research produced by Orvys to inform strategic corporate social investment, compliance, and government convergence.</p></div>
     <div class="res-grid" style="margin-top:40px">{cards_html}</div>
   </div>
 </section>
 
-{SPOTLIGHT_HTML}
-
-<section class="sand" id="districts">
+<section class="sand" id="states">
   <div class="wrap">
-    <div class="narrow rv">
-      <span class="chip">38 District Profiles</span>
-      <h2 style="margin-top:22px">Bihar CSR by District</h2>
-      <p style="margin-top:16px;color:var(--mute)">Every district in Bihar has a dedicated profile with authentic imagery, 4-year trend data, local initiatives, development deficits, and investment opportunities.</p>
-    </div>
-    <div class="filters" style="margin-top:28px">
-      <button class="chip on" data-dfilter="all">All 38 Districts</button>
-      <button class="chip" data-dfilter="asp">13 Aspirational Districts</button>
-      <button class="chip" data-dfilter="flood">7 Flood-Prone Districts</button>
-    </div>
-    <div class="dist-grid" style="margin-top:28px" id="hub-dist-grid">{dist_cards}</div>
-    <p class="small muted" style="margin-top:24px">
-      <span class="tag-asp">Aspirational</span> = NITI Aayog aspirational district ·
-      <span class="tag-flood">Flood Belt</span> = Kosi-Seemanchal flood belt ·
-      Data: Ministry of Corporate Affairs (Rajya Sabha UQ 1010, Dec 2025).
-    </p>
-    <p style="margin-top:28px"><a class="link rv" href="/research/districts/index.html">View full district index table →</a></p>
+    <div class="narrow rv"><span class="chip">State profiles</span><h2 style="margin-top:22px">India, state by state</h2>
+    <p style="margin-top:16px;color:var(--mute)">Five years of official Ministry of Corporate Affairs data for each state: totals, per-person spending, growth and how each state compares.</p></div>
+    {STATE_CARDS}
+    <p style="margin-top:28px"><a class="link rv" href="/research/states/index.html">Compare all 13 states →</a></p>
   </div>
 </section>
 
-<script>
-(function(){{
-  var chips = document.querySelectorAll('[data-dfilter]');
-  var cards = document.querySelectorAll('#hub-dist-grid .dist-card');
-  chips.forEach(function(c){{
-    c.addEventListener('click', function(){{
-      chips.forEach(function(x){{ x.classList.remove('on'); }});
-      c.classList.add('on');
-      var f = c.dataset.dfilter;
-      cards.forEach(function(el){{
-        if (f === 'all') el.style.display = '';
-        else if (f === 'asp') el.style.display = el.dataset.asp === 'true' ? '' : 'none';
-        else if (f === 'flood') el.style.display = el.dataset.flood === 'true' ? '' : 'none';
-      }});
-    }});
-  }});
-}})();
-</script>
 
-{orvys_cta("Planning CSR in Bihar? Let's build it together.",
-           "Orvys designs, funds and measures CSR programmes across all 38 Bihar districts. Tell us your priorities.",
+{orvys_cta("Planning programmes in your state? Let's build them together.",
+           "Orvys works with state governments and companies to design, fund and measure programmes across India. Tell us your priorities.",
            "Start a partnership", "/partner.html#start")}
 """
     return wrap_page(content,
-        title="Bihar CSR Research Hub | Orvys",
-        desc="Primary CSR data, 38 district profiles, verified NGOs, policy tracker and ecosystem map for Bihar.",
+        title="Research Hub: State-wise Development Data for India | Orvys",
+        desc="State-by-state data for 13 major Indian states, state profiles, district-level analysis, verified partners and policy tracking.",
         path="research/index.html", head="")
 
 

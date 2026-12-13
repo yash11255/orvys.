@@ -166,9 +166,6 @@ def build_states_index(wrap_page, orvys_cta):
         cards += f"""<a class="state-card rv" href="/research/states/{slug}.html"><span class="k">{p['tag']}</span><h3>{s}</h3>
 <div class="sc-n"><b>{_rupees(SPEND[s][4])}</b><span>FY 2024-25</span></div>
 <div class="sc-row"><span>₹{pc(s):,.0f} per person</span><span>{growth(s):.1f}× in 5 years</span></div><span class="link" style="font-size:14px">Read the profile</span></a>"""
-    cards += f"""<a class="state-card rv hl" href="/research/diagnostic.html"><span class="k">Deep-dive · 38 districts</span><h3>Bihar</h3>
-<div class="sc-n"><b>{_rupees(SPEND['Bihar'][4])}</b><span>FY 2024-25</span></div>
-<div class="sc-row"><span>₹{pc('Bihar'):,.0f} per person</span><span>{growth('Bihar'):.1f}× in 5 years</span></div><span class="link" style="font-size:14px">Open the Bihar diagnostic</span></a>"""
     top3 = sum(SPEND[s][4] for s in ["Maharashtra", "Gujarat", "Karnataka"])
     content = state_hero("<span>States</span>", "State Research · India",
         "Where India's social investment <em>goes, state by state</em>",
@@ -177,7 +174,7 @@ def build_states_index(wrap_page, orvys_cta):
 <section class="dark sec-sm"><div class="wrap"><div class="stats rv">
   <div><b>₹40,794 Cr</b><span>total corporate social spending, FY 2024-25</span></div>
   <div><b>{top3/TOTAL[4]*100:.0f}%</b><span>went to just three states: Maharashtra, Gujarat and Karnataka</span></div>
-  <div><b>₹{pc('Maharashtra'):,.0f} vs ₹{pc('Bihar'):,.0f}</b><span>per person in Maharashtra vs Bihar</span></div>
+  <div><b>₹{pc('Maharashtra'):,.0f} vs ₹{pc('Uttar Pradesh'):,.0f}</b><span>per person in Maharashtra vs Uttar Pradesh</span></div>
   <div><b>13</b><span>major states compared in this research</span></div>
 </div></div></section>
 <div class="wrap" style="margin-top:70px">
@@ -188,7 +185,7 @@ def build_states_index(wrap_page, orvys_cta):
 <p style="color:var(--mute);margin:12px 0 24px">Dividing by population shows the real gap. The dashed line marks the all-India average of ₹{INDIA_PC25:,.0f} per person, which includes spending not tied to a single state.</p></div>
 <div class="chart-wrap rv">{per}</div>
 <div class="note-box rv" style="margin-top:40px">{ATTRIB_NOTE}</div>
-<div class="narrow rv" style="margin-top:80px" id="profiles"><span class="chip">State profiles</span><h2 style="margin-top:16px">Six states, one Bihar deep-dive</h2></div>
+<div class="narrow rv" style="margin-top:80px" id="profiles"><span class="chip">State profiles</span><h2 style="margin-top:16px">State profiles</h2></div>
 <div class="state-cards">{cards}</div>
 <div class="narrow rv" style="margin-top:80px" id="table"><span class="chip">Data</span><h2 style="margin-top:16px">Five-year data for 12 states</h2></div>
 {multi_state_table()}
@@ -238,7 +235,7 @@ def build_state(slug, wrap_page, orvys_cta):
 <div class="narrow rv" style="margin-top:80px"><span class="chip">Compared</span><h2 style="margin-top:16px">How {s} compares</h2></div>
 <div class="chart-wrap rv">{per}</div>
 <div class="note-box rv" style="margin-top:40px">{ATTRIB_NOTE}</div>
-<p class="rv" style="margin-top:40px;display:flex;gap:24px;flex-wrap:wrap"><a class="link" href="/research/states/index.html">All states</a><a class="link" href="/research/diagnostic.html">Bihar district deep-dive</a><a class="link" href="/government-partnerships.html">Work with Orvys</a></p>
+<p class="rv" style="margin-top:40px;display:flex;gap:24px;flex-wrap:wrap"><a class="link" href="/research/states/index.html">All states</a><a class="link" href="/research/districts/index.html">District profiles</a><a class="link" href="/government-partnerships.html">Work with Orvys</a></p>
 {sources_html([SRC_LS161, SRC_CENSUS])}
 </div>
 {orvys_cta(f"Planning programmes in {s}?", "Orvys helps governments and companies turn state data into district-level programmes that can be funded and measured.")}
